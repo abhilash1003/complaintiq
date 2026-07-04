@@ -1,0 +1,513 @@
+{
+  "kpis": {
+    "total": 6000,
+    "resolved_pct": 68.4,
+    "escalated_pct": 10.4,
+    "pending_pct": 21.2,
+    "avg_tat": 8.7
+  },
+  "months": [
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "category_counts": [
+    {
+      "category": "Internet/Mobile Banking",
+      "count": 946
+    },
+    {
+      "category": "ATM/Debit Card Issues",
+      "count": 812
+    },
+    {
+      "category": "Credit Card Disputes",
+      "count": 691
+    },
+    {
+      "category": "Loans & Advances",
+      "count": 650
+    },
+    {
+      "category": "Deposit Accounts",
+      "count": 623
+    },
+    {
+      "category": "Charges Without Notice",
+      "count": 545
+    },
+    {
+      "category": "Remittances (NEFT/RTGS/IMPS)",
+      "count": 485
+    },
+    {
+      "category": "Mis-selling of Third Party Products",
+      "count": 478
+    },
+    {
+      "category": "Pension Related",
+      "count": 414
+    },
+    {
+      "category": "Locker Facility",
+      "count": 356
+    }
+  ],
+  "trend_by_category": {
+    "Mis-selling of Third Party Products": [
+      10,
+      13,
+      10,
+      15,
+      9,
+      16,
+      10,
+      9,
+      5,
+      16,
+      16,
+      9,
+      12,
+      16,
+      16,
+      9,
+      13,
+      14,
+      14,
+      18,
+      13,
+      62,
+      73,
+      80
+    ],
+    "Internet/Mobile Banking": [
+      23,
+      14,
+      10,
+      18,
+      18,
+      19,
+      14,
+      18,
+      11,
+      20,
+      23,
+      27,
+      14,
+      13,
+      11,
+      22,
+      16,
+      14,
+      17,
+      17,
+      18,
+      21,
+      207,
+      361
+    ],
+    "Deposit Accounts": [
+      22,
+      25,
+      24,
+      17,
+      33,
+      32,
+      24,
+      28,
+      27,
+      23,
+      24,
+      25,
+      34,
+      29,
+      19,
+      36,
+      27,
+      31,
+      26,
+      20,
+      24,
+      26,
+      22,
+      25
+    ],
+    "Credit Card Disputes": [
+      25,
+      25,
+      28,
+      37,
+      30,
+      27,
+      31,
+      33,
+      25,
+      28,
+      36,
+      20,
+      28,
+      29,
+      26,
+      29,
+      31,
+      38,
+      31,
+      22,
+      25,
+      33,
+      33,
+      21
+    ],
+    "Charges Without Notice": [
+      25,
+      26,
+      14,
+      27,
+      19,
+      25,
+      30,
+      17,
+      22,
+      25,
+      18,
+      21,
+      24,
+      16,
+      36,
+      21,
+      30,
+      19,
+      17,
+      15,
+      21,
+      19,
+      29,
+      29
+    ],
+    "Pension Related": [
+      18,
+      21,
+      11,
+      20,
+      18,
+      17,
+      15,
+      13,
+      19,
+      18,
+      18,
+      13,
+      22,
+      13,
+      24,
+      16,
+      13,
+      23,
+      15,
+      22,
+      11,
+      17,
+      15,
+      22
+    ],
+    "Loans & Advances": [
+      16,
+      24,
+      29,
+      26,
+      28,
+      40,
+      24,
+      25,
+      29,
+      29,
+      25,
+      27,
+      19,
+      41,
+      27,
+      17,
+      20,
+      30,
+      22,
+      18,
+      38,
+      42,
+      22,
+      32
+    ],
+    "ATM/Debit Card Issues": [
+      37,
+      33,
+      30,
+      42,
+      31,
+      32,
+      33,
+      36,
+      25,
+      30,
+      30,
+      27,
+      39,
+      26,
+      44,
+      30,
+      29,
+      45,
+      35,
+      32,
+      37,
+      31,
+      40,
+      38
+    ],
+    "Remittances (NEFT/RTGS/IMPS)": [
+      23,
+      24,
+      17,
+      11,
+      18,
+      25,
+      23,
+      16,
+      26,
+      15,
+      22,
+      18,
+      25,
+      23,
+      12,
+      16,
+      14,
+      17,
+      24,
+      18,
+      26,
+      15,
+      23,
+      34
+    ],
+    "Locker Facility": [
+      18,
+      18,
+      13,
+      14,
+      9,
+      21,
+      19,
+      15,
+      16,
+      14,
+      24,
+      10,
+      18,
+      18,
+      13,
+      14,
+      15,
+      8,
+      9,
+      14,
+      11,
+      18,
+      10,
+      17
+    ]
+  },
+  "channel_counts": [
+    {
+      "channel": "Email",
+      "count": 922
+    },
+    {
+      "channel": "ATM",
+      "count": 867
+    },
+    {
+      "channel": "Ombudsman Portal",
+      "count": 860
+    },
+    {
+      "channel": "Net Banking",
+      "count": 853
+    },
+    {
+      "channel": "Mobile App",
+      "count": 839
+    },
+    {
+      "channel": "Branch",
+      "count": 831
+    },
+    {
+      "channel": "Call Centre",
+      "count": 828
+    }
+  ],
+  "region_counts": [
+    {
+      "region": "West",
+      "count": 1224
+    },
+    {
+      "region": "North",
+      "count": 1207
+    },
+    {
+      "region": "East",
+      "count": 1206
+    },
+    {
+      "region": "Central",
+      "count": 1204
+    },
+    {
+      "region": "South",
+      "count": 1159
+    }
+  ],
+  "status_counts": [
+    {
+      "status": "Resolved",
+      "count": 4102
+    },
+    {
+      "status": "Pending",
+      "count": 1275
+    },
+    {
+      "status": "Escalated",
+      "count": 623
+    }
+  ],
+  "priority_counts": [
+    {
+      "priority": "Low",
+      "count": 2112
+    },
+    {
+      "priority": "Medium",
+      "count": 2105
+    },
+    {
+      "priority": "High",
+      "count": 1329
+    },
+    {
+      "priority": "Critical",
+      "count": 454
+    }
+  ],
+  "emerging_alerts": [
+    {
+      "category": "Internet/Mobile Banking",
+      "z_score": 4.56,
+      "pct_change_vs_baseline": 956.2,
+      "recent_avg_weekly": 69.8,
+      "baseline_avg_weekly": 6.6,
+      "severity": "Critical"
+    },
+    {
+      "category": "Mis-selling of Third Party Products",
+      "z_score": 2.54,
+      "pct_change_vs_baseline": 262.4,
+      "recent_avg_weekly": 15.0,
+      "baseline_avg_weekly": 4.1,
+      "severity": "Critical"
+    }
+  ],
+  "resolution_performance": [
+    {
+      "category": "ATM/Debit Card Issues",
+      "avg_days": 9.1,
+      "median_days": 8.0,
+      "resolved_count": 577,
+      "escalation_rate_pct": 9.1
+    },
+    {
+      "category": "Internet/Mobile Banking",
+      "avg_days": 9.0,
+      "median_days": 7.0,
+      "resolved_count": 655,
+      "escalation_rate_pct": 11.3
+    },
+    {
+      "category": "Credit Card Disputes",
+      "avg_days": 8.8,
+      "median_days": 7.0,
+      "resolved_count": 474,
+      "escalation_rate_pct": 8.5
+    },
+    {
+      "category": "Deposit Accounts",
+      "avg_days": 8.7,
+      "median_days": 8.0,
+      "resolved_count": 410,
+      "escalation_rate_pct": 12.2
+    },
+    {
+      "category": "Pension Related",
+      "avg_days": 8.7,
+      "median_days": 7.0,
+      "resolved_count": 307,
+      "escalation_rate_pct": 8.7
+    },
+    {
+      "category": "Loans & Advances",
+      "avg_days": 8.6,
+      "median_days": 7.0,
+      "resolved_count": 437,
+      "escalation_rate_pct": 9.5
+    },
+    {
+      "category": "Remittances (NEFT/RTGS/IMPS)",
+      "avg_days": 8.6,
+      "median_days": 8.0,
+      "resolved_count": 316,
+      "escalation_rate_pct": 12.0
+    },
+    {
+      "category": "Mis-selling of Third Party Products",
+      "avg_days": 8.5,
+      "median_days": 7.0,
+      "resolved_count": 321,
+      "escalation_rate_pct": 11.5
+    },
+    {
+      "category": "Charges Without Notice",
+      "avg_days": 8.3,
+      "median_days": 7.0,
+      "resolved_count": 355,
+      "escalation_rate_pct": 12.1
+    },
+    {
+      "category": "Locker Facility",
+      "avg_days": 8.3,
+      "median_days": 7.0,
+      "resolved_count": 250,
+      "escalation_rate_pct": 8.4
+    }
+  ]
+}

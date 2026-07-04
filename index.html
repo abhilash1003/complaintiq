@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComplaintIQ — Complaint Intelligence Bulletin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --ink:#10202E;
+    --ink-2:#16283A;
+    --ink-3:#1D3347;
+    --paper:#EDE6D6;
+    --brass:#C79A44;
+    --brass-dim:#8C6D2E;
+    --text-hi:#F1EFE8;
+    --text-mid:#A9B7C4;
+    --text-dim:#6E8093;
+    --red:#C1595A;
+    --teal:#4E9583;
+    --amber:#D9A441;
+    --line:#28405A;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at top left, rgba(199,154,68,0.06), transparent 45%),
+      var(--ink);
+    color:var(--text-hi);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 32px 60px;
+  }
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom:1.5px solid var(--brass-dim);
+    padding-bottom:16px;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .masthead-left{display:flex; align-items:center; gap:16px;}
+  .seal{
+    width:46px;height:46px;border-radius:50%;
+    border:1.5px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:15px;
+    color:var(--brass); flex-shrink:0;
+    transform:rotate(-6deg);
+  }
+  .masthead h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    letter-spacing:0.2px;
+    margin:0;
+    color:var(--text-hi);
+  }
+  .masthead .kicker{
+    font-size:11px;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:4px;
+    font-weight:600;
+  }
+  .masthead-right{
+    text-align:right;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--text-dim);
+    line-height:1.6;
+  }
+  .masthead-right .tag{
+    color:var(--text-mid);
+    border:1px solid var(--line);
+    padding:2px 8px;
+    border-radius:3px;
+    display:inline-block;
+    margin-top:4px;
+  }
+
+  .kpi-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .kpi-card{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:16px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .kpi-card::before{
+    content:'';
+    position:absolute; top:0; left:0; width:3px; height:100%;
+    background:var(--brass);
+  }
+  .kpi-label{
+    font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--text-dim); margin-bottom:8px; font-weight:600;
+  }
+  .kpi-value{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:28px; font-weight:600; color:var(--text-hi);
+  }
+  .kpi-sub{font-size:11.5px; color:var(--text-mid); margin-top:4px;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:16px;
+  }
+  .col-stack{display:flex; flex-direction:column; gap:16px;}
+  .panel{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px 12px;
+  }
+  .panel-title{
+    font-family:'Fraunces',serif;
+    font-size:15px; font-weight:600;
+    color:var(--text-hi);
+    margin:0 0 4px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .panel-note{font-size:11px; color:var(--text-dim); margin-bottom:12px;}
+  canvas{max-width:100%;}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+
+  .alert-card{
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    background:var(--ink-3);
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .stamp{
+    flex-shrink:0;
+    width:40px;height:40px;border-radius:50%;
+    border:2px solid var(--red);
+    color:var(--red);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px; font-weight:700; letter-spacing:0.3px;
+    text-align:center; line-height:1.1;
+    transform:rotate(-8deg);
+  }
+  .stamp.watch{border-color:var(--amber); color:var(--amber);}
+  .alert-body .cat{font-size:13px; font-weight:600; color:var(--text-hi); margin-bottom:2px;}
+  .alert-body .meta{font-size:11.5px; color:var(--text-mid); font-family:'IBM Plex Mono',monospace;}
+
+  table.perf{width:100%; border-collapse:collapse; font-size:12px;}
+  table.perf th{
+    text-align:left; color:var(--text-dim); font-weight:600;
+    text-transform:uppercase; font-size:10px; letter-spacing:0.5px;
+    padding:6px 6px; border-bottom:1px solid var(--line);
+  }
+  table.perf td{padding:7px 6px; border-bottom:1px solid rgba(40,64,90,0.4); color:var(--text-mid);}
+  table.perf tr:last-child td{border-bottom:none;}
+  table.perf td.cat-name{color:var(--text-hi);}
+  .tag-days{font-family:'IBM Plex Mono',monospace; color:var(--brass);}
+
+  .footer-note{
+    margin-top:20px; font-size:11px; color:var(--text-dim);
+    border-top:1px solid var(--line); padding-top:12px;
+  }
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr;}
+    .kpi-row{grid-template-columns:1fr 1fr;}
+    .two-col{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="seal">CIQ</div>
+    <div>
+      <div class="kicker">Complaint Intelligence Bulletin</div>
+      <h1>ComplaintIQ — Monitoring Dashboard</h1>
+    </div>
+  </div>
+  <div class="masthead-right">
+    Reporting period: Jul 2024 – Jun 2026<br>
+    <span class="tag">For Internal Circulation · Confidential</span>
+  </div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Complaints Logged</div>
+    <div class="kpi-value" id="kpi-total">—</div>
+    <div class="kpi-sub">across all channels, 24-month window</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Resolution Rate</div>
+    <div class="kpi-value" id="kpi-resolved">—</div>
+    <div class="kpi-sub" id="kpi-resolved-sub">of total complaints closed</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg. Turnaround Time</div>
+    <div class="kpi-value" id="kpi-tat">—</div>
+    <div class="kpi-sub">days, resolved cases only</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Escalation Rate</div>
+    <div class="kpi-value" id="kpi-escalated">—</div>
+    <div class="kpi-sub">flagged for management review</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="col-stack">
+    <div class="panel">
+      <div class="panel-title">Complaint Volume by Category</div>
+      <div class="panel-note">Total logged complaints per product/service category</div>
+      <canvas id="categoryChart" height="230"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Monthly Trend — Top Categories</div>
+      <div class="panel-note">Watch for late-period spikes vs. historical baseline</div>
+      <canvas id="trendChart" height="230"></canvas>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-title">Complaints by Channel</div>
+        <canvas id="channelChart" height="200"></canvas>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Complaints by Region</div>
+        <canvas id="regionChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-stack">
+    <div class="panel">
+      <div class="panel-title">Emerging Issue Radar</div>
+      <div class="panel-note">Categories statistically spiking vs. their own baseline (z-score &gt; 1.5)</div>
+      <div id="alertsContainer"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Resolution Status Split</div>
+      <canvas id="statusChart" height="200"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Turnaround Time by Category</div>
+      <div class="panel-note">Worst-performing categories first</div>
+      <table class="perf" id="perfTable">
+        <thead>
+          <tr><th>Category</th><th>Avg Days</th><th>Escalation %</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  ComplaintIQ · Data mining &amp; ML classification pipeline + statistical trend detection + automated reporting.
+  Built on synthetic data for portfolio demonstration; methodology (TF-IDF + Linear SVM classifier, z-score based
+  anomaly detection, TF-IDF/K-Means clustering) generalizes directly to a real complaint data warehouse extract.
+</div>
+
+<script>
+const DATA = {"kpis": {"total": 6000, "resolved_pct": 68.4, "escalated_pct": 10.4, "pending_pct": 21.2, "avg_tat": 8.7}, "months": ["2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"], "category_counts": [{"category": "Internet/Mobile Banking", "count": 946}, {"category": "ATM/Debit Card Issues", "count": 812}, {"category": "Credit Card Disputes", "count": 691}, {"category": "Loans & Advances", "count": 650}, {"category": "Deposit Accounts", "count": 623}, {"category": "Charges Without Notice", "count": 545}, {"category": "Remittances (NEFT/RTGS/IMPS)", "count": 485}, {"category": "Mis-selling of Third Party Products", "count": 478}, {"category": "Pension Related", "count": 414}, {"category": "Locker Facility", "count": 356}], "trend_by_category": {"Mis-selling of Third Party Products": [10, 13, 10, 15, 9, 16, 10, 9, 5, 16, 16, 9, 12, 16, 16, 9, 13, 14, 14, 18, 13, 62, 73, 80], "Internet/Mobile Banking": [23, 14, 10, 18, 18, 19, 14, 18, 11, 20, 23, 27, 14, 13, 11, 22, 16, 14, 17, 17, 18, 21, 207, 361], "Deposit Accounts": [22, 25, 24, 17, 33, 32, 24, 28, 27, 23, 24, 25, 34, 29, 19, 36, 27, 31, 26, 20, 24, 26, 22, 25], "Credit Card Disputes": [25, 25, 28, 37, 30, 27, 31, 33, 25, 28, 36, 20, 28, 29, 26, 29, 31, 38, 31, 22, 25, 33, 33, 21], "Charges Without Notice": [25, 26, 14, 27, 19, 25, 30, 17, 22, 25, 18, 21, 24, 16, 36, 21, 30, 19, 17, 15, 21, 19, 29, 29], "Pension Related": [18, 21, 11, 20, 18, 17, 15, 13, 19, 18, 18, 13, 22, 13, 24, 16, 13, 23, 15, 22, 11, 17, 15, 22], "Loans & Advances": [16, 24, 29, 26, 28, 40, 24, 25, 29, 29, 25, 27, 19, 41, 27, 17, 20, 30, 22, 18, 38, 42, 22, 32], "ATM/Debit Card Issues": [37, 33, 30, 42, 31, 32, 33, 36, 25, 30, 30, 27, 39, 26, 44, 30, 29, 45, 35, 32, 37, 31, 40, 38], "Remittances (NEFT/RTGS/IMPS)": [23, 24, 17, 11, 18, 25, 23, 16, 26, 15, 22, 18, 25, 23, 12, 16, 14, 17, 24, 18, 26, 15, 23, 34], "Locker Facility": [18, 18, 13, 14, 9, 21, 19, 15, 16, 14, 24, 10, 18, 18, 13, 14, 15, 8, 9, 14, 11, 18, 10, 17]}, "channel_counts": [{"channel": "Email", "count": 922}, {"channel": "ATM", "count": 867}, {"channel": "Ombudsman Portal", "count": 860}, {"channel": "Net Banking", "count": 853}, {"channel": "Mobile App", "count": 839}, {"channel": "Branch", "count": 831}, {"channel": "Call Centre", "count": 828}], "region_counts": [{"region": "West", "count": 1224}, {"region": "North", "count": 1207}, {"region": "East", "count": 1206}, {"region": "Central", "count": 1204}, {"region": "South", "count": 1159}], "status_counts": [{"status": "Resolved", "count": 4102}, {"status": "Pending", "count": 1275}, {"status": "Escalated", "count": 623}], "priority_counts": [{"priority": "Low", "count": 2112}, {"priority": "Medium", "count": 2105}, {"priority": "High", "count": 1329}, {"priority": "Critical", "count": 454}], "emerging_alerts": [{"category": "Internet/Mobile Banking", "z_score": 4.56, "pct_change_vs_baseline": 956.2, "recent_avg_weekly": 69.8, "baseline_avg_weekly": 6.6, "severity": "Critical"}, {"category": "Mis-selling of Third Party Products", "z_score": 2.54, "pct_change_vs_baseline": 262.4, "recent_avg_weekly": 15.0, "baseline_avg_weekly": 4.1, "severity": "Critical"}], "resolution_performance": [{"category": "ATM/Debit Card Issues", "avg_days": 9.1, "median_days": 8.0, "resolved_count": 577, "escalation_rate_pct": 9.1}, {"category": "Internet/Mobile Banking", "avg_days": 9.0, "median_days": 7.0, "resolved_count": 655, "escalation_rate_pct": 11.3}, {"category": "Credit Card Disputes", "avg_days": 8.8, "median_days": 7.0, "resolved_count": 474, "escalation_rate_pct": 8.5}, {"category": "Deposit Accounts", "avg_days": 8.7, "median_days": 8.0, "resolved_count": 410, "escalation_rate_pct": 12.2}, {"category": "Pension Related", "avg_days": 8.7, "median_days": 7.0, "resolved_count": 307, "escalation_rate_pct": 8.7}, {"category": "Loans & Advances", "avg_days": 8.6, "median_days": 7.0, "resolved_count": 437, "escalation_rate_pct": 9.5}, {"category": "Remittances (NEFT/RTGS/IMPS)", "avg_days": 8.6, "median_days": 8.0, "resolved_count": 316, "escalation_rate_pct": 12.0}, {"category": "Mis-selling of Third Party Products", "avg_days": 8.5, "median_days": 7.0, "resolved_count": 321, "escalation_rate_pct": 11.5}, {"category": "Charges Without Notice", "avg_days": 8.3, "median_days": 7.0, "resolved_count": 355, "escalation_rate_pct": 12.1}, {"category": "Locker Facility", "avg_days": 8.3, "median_days": 7.0, "resolved_count": 250, "escalation_rate_pct": 8.4}]};
+
+const brass = '#C79A44';
+const teal = '#4E9583';
+const red = '#C1595A';
+const amber = '#D9A441';
+const textMid = '#A9B7C4';
+const gridColor = 'rgba(169,183,196,0.12)';
+
+Chart.defaults.color = textMid;
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 11;
+
+// KPIs
+document.getElementById('kpi-total').textContent = DATA.kpis.total.toLocaleString();
+document.getElementById('kpi-resolved').textContent = DATA.kpis.resolved_pct + '%';
+document.getElementById('kpi-tat').textContent = DATA.kpis.avg_tat + 'd';
+document.getElementById('kpi-escalated').textContent = DATA.kpis.escalated_pct + '%';
+
+const palette = ['#C79A44','#4E9583','#C1595A','#7D93AA','#D9A441','#5B7A99','#8C6D2E','#6E9C86','#A3684F','#4A6B85'];
+
+// Category bar chart
+new Chart(document.getElementById('categoryChart'), {
+  type: 'bar',
+  data: {
+    labels: DATA.category_counts.map(d => d.category),
+    datasets: [{
+      data: DATA.category_counts.map(d => d.count),
+      backgroundColor: palette,
+      borderRadius: 3,
+      barThickness: 16
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gridColor } },
+      y: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+    }
+  }
+});
+
+// Monthly trend — top 3 categories by volume + the flagged ones
+const topCats = DATA.category_counts.slice(0,3).map(d => d.category);
+const alertCats = DATA.emerging_alerts.map(a => a.category);
+const trendCats = [...new Set([...topCats, ...alertCats])];
+const trendColors = { };
+trendCats.forEach((c,i) => trendColors[c] = palette[i % palette.length]);
+
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: DATA.months,
+    datasets: trendCats.map(cat => ({
+      label: cat,
+      data: DATA.trend_by_category[cat],
+      borderColor: trendColors[cat],
+      backgroundColor: trendColors[cat],
+      tension: 0.35,
+      pointRadius: 2,
+      borderWidth: alertCats.includes(cat) ? 2.5 : 1.5
+    }))
+  },
+  options: {
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxRotation: 60, minRotation: 60, font: { size: 9 } } },
+      y: { grid: { color: gridColor } }
+    }
+  }
+});
+
+// Channel donut
+new Chart(document.getElementById('channelChart'), {
+  type: 'doughnut',
+  data: {
+    labels: DATA.channel_counts.map(d => d.channel),
+    datasets: [{ data: DATA.channel_counts.map(d => d.count), backgroundColor: palette, borderColor: '#16283A', borderWidth: 2 }]
+  },
+  options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, font: { size: 9 } } } }, cutout: '58%' }
+});
+
+// Region donut
+new Chart(document.getElementById('regionChart'), {
+  type: 'doughnut',
+  data: {
+    labels: DATA.region_counts.map(d => d.region),
+    datasets: [{ data: DATA.region_counts.map(d => d.count), backgroundColor: palette.slice().reverse(), borderColor: '#16283A', borderWidth: 2 }]
+  },
+  options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, font: { size: 9 } } } }, cutout: '58%' }
+});
+
+// Status chart
+new Chart(document.getElementById('statusChart'), {
+  type: 'bar',
+  data: {
+    labels: DATA.status_counts.map(d => d.status),
+    datasets: [{
+      data: DATA.status_counts.map(d => d.count),
+      backgroundColor: [teal, amber, red],
+      borderRadius: 4,
+      barThickness: 34
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { x: { grid: { display: false } }, y: { grid: { color: gridColor } } }
+  }
+});
+
+// Alerts
+const alertsContainer = document.getElementById('alertsContainer');
+if (DATA.emerging_alerts.length === 0) {
+  alertsContainer.innerHTML = '<div style="font-size:12px;color:#A9B7C4;">No statistically significant spikes detected this period.</div>';
+} else {
+  DATA.emerging_alerts.forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'alert-card';
+    const stampClass = a.severity === 'Watch' ? 'watch' : '';
+    div.innerHTML = `
+      <div class="stamp ${stampClass}">${a.severity.toUpperCase()}</div>
+      <div class="alert-body">
+        <div class="cat">${a.category}</div>
+        <div class="meta">+${a.pct_change_vs_baseline}% vs baseline &nbsp;·&nbsp; z=${a.z_score} &nbsp;·&nbsp; ${a.recent_avg_weekly}/wk now vs ${a.baseline_avg_weekly}/wk baseline</div>
+      </div>`;
+    alertsContainer.appendChild(div);
+  });
+}
+
+// Performance table
+const tbody = document.querySelector('#perfTable tbody');
+DATA.resolution_performance.forEach(p => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="cat-name">${p.category}</td><td class="tag-days">${p.avg_days}d</td><td>${p.escalation_rate_pct}%</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

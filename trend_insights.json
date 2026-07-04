@@ -1,0 +1,206 @@
+{
+  "emerging_issue_alerts": [
+    {
+      "category": "Internet/Mobile Banking",
+      "z_score": 4.56,
+      "pct_change_vs_baseline": 956.2,
+      "recent_avg_weekly": 69.8,
+      "baseline_avg_weekly": 6.6,
+      "severity": "Critical"
+    },
+    {
+      "category": "Mis-selling of Third Party Products",
+      "z_score": 2.54,
+      "pct_change_vs_baseline": 262.4,
+      "recent_avg_weekly": 15.0,
+      "baseline_avg_weekly": 4.1,
+      "severity": "Critical"
+    }
+  ],
+  "pain_point_clusters": [
+    {
+      "cluster_id": 1,
+      "size": 3286,
+      "top_keywords": [
+        "branch",
+        "rs",
+        "account",
+        "loan",
+        "kindly",
+        "bank"
+      ],
+      "dominant_category": "ATM/Debit Card Issues",
+      "avg_resolution_days": 8.7
+    },
+    {
+      "cluster_id": 2,
+      "size": 633,
+      "top_keywords": [
+        "unauthorized",
+        "net",
+        "net banking",
+        "login",
+        "loss rs",
+        "loss"
+      ],
+      "dominant_category": "Internet/Mobile Banking",
+      "avg_resolution_days": 8.9
+    },
+    {
+      "cluster_id": 4,
+      "size": 562,
+      "top_keywords": [
+        "credit",
+        "credit card",
+        "card",
+        "application rejected",
+        "rejected valid",
+        "communicated"
+      ],
+      "dominant_category": "Credit Card Disputes",
+      "avg_resolution_days": 9.0
+    },
+    {
+      "cluster_id": 0,
+      "size": 470,
+      "top_keywords": [
+        "charges",
+        "charges rs",
+        "levied",
+        "maintenance charges",
+        "maintenance",
+        "levied communication"
+      ],
+      "dominant_category": "Charges Without Notice",
+      "avg_resolution_days": 8.4
+    },
+    {
+      "cluster_id": 6,
+      "size": 388,
+      "top_keywords": [
+        "mobile banking",
+        "mobile",
+        "banking",
+        "funds transfer",
+        "banking failed",
+        "debited ref"
+      ],
+      "dominant_category": "Internet/Mobile Banking",
+      "avg_resolution_days": 9.4
+    },
+    {
+      "cluster_id": 3,
+      "size": 330,
+      "top_keywords": [
+        "balance",
+        "prior notice",
+        "notice",
+        "prior",
+        "deducted",
+        "charges rs"
+      ],
+      "dominant_category": "Charges Without Notice",
+      "avg_resolution_days": 8.2
+    },
+    {
+      "cluster_id": 5,
+      "size": 194,
+      "top_keywords": [
+        "debited beneficiary",
+        "beneficiary did",
+        "shows debited",
+        "upi",
+        "shows",
+        "did"
+      ],
+      "dominant_category": "Internet/Mobile Banking",
+      "avg_resolution_days": 8.4
+    },
+    {
+      "cluster_id": 7,
+      "size": 137,
+      "top_keywords": [
+        "intimation unable",
+        "prior intimation",
+        "access funds",
+        "unable access",
+        "intimation",
+        "frozen"
+      ],
+      "dominant_category": "Deposit Accounts",
+      "avg_resolution_days": 8.5
+    }
+  ],
+  "resolution_performance": [
+    {
+      "category": "ATM/Debit Card Issues",
+      "avg_days": 9.1,
+      "median_days": 8.0,
+      "resolved_count": 577,
+      "escalation_rate_pct": 9.1
+    },
+    {
+      "category": "Internet/Mobile Banking",
+      "avg_days": 9.0,
+      "median_days": 7.0,
+      "resolved_count": 655,
+      "escalation_rate_pct": 11.3
+    },
+    {
+      "category": "Credit Card Disputes",
+      "avg_days": 8.8,
+      "median_days": 7.0,
+      "resolved_count": 474,
+      "escalation_rate_pct": 8.5
+    },
+    {
+      "category": "Deposit Accounts",
+      "avg_days": 8.7,
+      "median_days": 8.0,
+      "resolved_count": 410,
+      "escalation_rate_pct": 12.2
+    },
+    {
+      "category": "Pension Related",
+      "avg_days": 8.7,
+      "median_days": 7.0,
+      "resolved_count": 307,
+      "escalation_rate_pct": 8.7
+    },
+    {
+      "category": "Loans & Advances",
+      "avg_days": 8.6,
+      "median_days": 7.0,
+      "resolved_count": 437,
+      "escalation_rate_pct": 9.5
+    },
+    {
+      "category": "Remittances (NEFT/RTGS/IMPS)",
+      "avg_days": 8.6,
+      "median_days": 8.0,
+      "resolved_count": 316,
+      "escalation_rate_pct": 12.0
+    },
+    {
+      "category": "Mis-selling of Third Party Products",
+      "avg_days": 8.5,
+      "median_days": 7.0,
+      "resolved_count": 321,
+      "escalation_rate_pct": 11.5
+    },
+    {
+      "category": "Charges Without Notice",
+      "avg_days": 8.3,
+      "median_days": 7.0,
+      "resolved_count": 355,
+      "escalation_rate_pct": 12.1
+    },
+    {
+      "category": "Locker Facility",
+      "avg_days": 8.3,
+      "median_days": 7.0,
+      "resolved_count": 250,
+      "escalation_rate_pct": 8.4
+    }
+  ]
+}
